@@ -156,7 +156,7 @@ const Settings = () => {
         </motion.div>
 
         {/* CARD 2: REVENUE SPLIT CONFIGURATION */}
-        <motion.div 
+        {/* <motion.div 
           variants={fadeInUp} 
           initial="hidden" 
           animate="visible"
@@ -201,7 +201,7 @@ const Settings = () => {
             </div>
 
             {/* Visual Balance Bar */}
-            <div className="space-y-1.5 pt-1">
+            {/* <div className="space-y-1.5 pt-1">
               <div className="flex justify-between font-mono text-[10px] text-slate-500">
                 <span>Company: {revenueSplit.companyShare || 0}%</span>
                 <span>Investors: {revenueSplit.investorShare || 0}%</span>
@@ -226,15 +226,15 @@ const Settings = () => {
                 <Save size={14} /> Update Split Schema
               </button>
             </div>
-          </form>
-        </motion.div>
+          </form> */}
+        {/* </motion.div>  */}
 
         {/* CARD 3: RESET PASSWORD */}
         <motion.div 
           variants={fadeInUp} 
           initial="hidden" 
           animate="visible"
-          className="border border-slate-800 bg-[#1F2937] p-6 rounded-none space-y-4 lg:col-span-2"
+          className="border border-slate-800 bg-[#1F2937] p-6 rounded-none space-y-4"
         >
           <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
             <Shield size={18} className="text-[#34D399]" />

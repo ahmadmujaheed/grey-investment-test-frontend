@@ -14,6 +14,7 @@ import { Link, useLocation, Outlet, useNavigate } from "react-router-dom";
 
 // 🔌 Hook into your Zustand Auth Store
 import { useAuthStore } from "../store/useAuthStore";
+import AppPreferences from "../components/AppPreferences";
 import apiClient from "../api/apiClient";
 
 const UserLayout = () => {
@@ -140,6 +141,7 @@ const UserLayout = () => {
 
         {/* Right Header Controls */}
         <div className="flex items-center gap-4">
+          <AppPreferences />
           <button className="p-2 text-[#9CA3AF] hover:bg-[#090A0F] rounded-xl relative transition-colors">
             <Bell size={20} />
             <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#3B82F6] rounded-full" />

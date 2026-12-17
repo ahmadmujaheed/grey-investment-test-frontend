@@ -596,12 +596,17 @@ const AdminInvestmentDetails = () => {
   };
 
   const openPrincipalEditor = (investor) => {
-    setEditingAllocation(investor);
     const rows = investor.reinvestmentSources?.length
       ? investor.reinvestmentSources
       : investor.sourceAllocation
         ? [{ sourceAllocation: investor.sourceAllocation, originalAmount: investor.principal, amountStillReinvested: investor.principal, sourceInvestment: investor.sourceInvestment }]
         : [];
+    const sourceReferences = Array.isArray(investor.sourceAllocations)
+      ? investor.sourceAllocations
+      : [];
+    const sourceBreakdownMissing = rows.length === 0 && sourceReferences.length > 0;
+
+    setEditingAllocation({ ...investor, sourceBreakdownMissing });
     setEditedSourceAmounts(rows.map((row) => ({ ...row, sourceAllocation: row.sourceAllocation?._id || row.sourceAllocation, amount: Number(row.amountStillReinvested ?? row.originalAmount ?? 0) })));
     setEditedPrincipal(String(investor.principal || ""));
   };
@@ -839,13 +844,23 @@ const AdminInvestmentDetails = () => {
                   onClick={(event) => {
                     if (event.target.closest("button, a, input, select, [role='button']")) return;
                     const userId = investor.user?._id || investor.user?.id;
-                    if (userId) navigate(`/dashboard/users/${userId}/investment/${id}`);
+                    if (userId) navigate(`/dashboard/users/${userId}/investment/${id}`, {
+                      state: {
+                        returnTo: `/dashboard/investment/${id}`,
+                        returnLabel: "Back to Investment",
+                      },
+                    });
                   }}
                   onKeyDown={(event) => {
                     if (event.target !== event.currentTarget || (event.key !== "Enter" && event.key !== " ")) return;
                     event.preventDefault();
                     const userId = investor.user?._id || investor.user?.id;
-                    if (userId) navigate(`/dashboard/users/${userId}/investment/${id}`);
+                    if (userId) navigate(`/dashboard/users/${userId}/investment/${id}`, {
+                      state: {
+                        returnTo: `/dashboard/investment/${id}`,
+                        returnLabel: "Back to Investment",
+                      },
+                    });
                   }}
                   className="grid grid-cols-12 gap-4 px-6 py-4 items-center cursor-pointer hover:bg-[#111827] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#34D399]"
                 >
@@ -898,7 +913,7 @@ const AdminInvestmentDetails = () => {
                         <button
                           type="button"
                           onClick={() => openPrincipalEditor(investor)}
-                          className="inline-flex items-center gap-1 text-[10px] text-blue-300 hover:text-blue-200 font-bold uppercase cursor-pointer"
+                          className="inline-flex items-center gap-1 !text-[10px] text-blue-300 hover:text-blue-200 font-bold uppercase cursor-pointer"
                         >
                           <Pencil size={12} /> Edit Amount
                         </button>
@@ -916,7 +931,7 @@ const AdminInvestmentDetails = () => {
                           okButtonProps={{ danger: true }}
                           onConfirm={() => removeInvestor(investor)}
                         >
-                          <button className="inline-flex items-center gap-1 text-[10px] text-rose-400 hover:text-rose-300 font-bold uppercase cursor-pointer">
+                          <button className="inline-flex items-center gap-1 !text-[10px] text-rose-400 hover:text-rose-300 font-bold uppercase cursor-pointer">
                             <UserMinus size={12} /> Remove
                           </button>
                         </Popconfirm>
@@ -1536,14 +1551,17 @@ const AdminInvestmentDetails = () => {
           setEditedSourceAmounts([]);
         }}
         onOk={savePrincipal}
+        okButtonProps={{ disabled: Boolean(editingAllocation?.sourceBreakdownMissing) }}
         confirmLoading={principalSaving}
         okText="Update Amount"
       >
         <div className="space-y-3 pt-3">
           <p className="text-xs text-slate-500">
-            {editingAllocation?.sourceAllocation
+            {editedSourceAmounts.length > 0
               ? "This allocation came from another investment’s withdrawable balance. Any decrease returns there; any increase is deducted from the same source."
-              : "This allocation uses fresh capital. Reducing it removes the difference; increasing it adds fresh capital."}
+              : editingAllocation?.sourceBreakdownMissing
+                ? "This allocation has source history but no amount breakdown. Review its funding details before editing."
+                : "This allocation uses fresh capital. Reducing it removes the difference; increasing it adds fresh capital."}
           </p>
           {editedSourceAmounts.length > 0 && (
             <div className="space-y-3 rounded border border-slate-200 p-3">

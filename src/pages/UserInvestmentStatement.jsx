@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowDownLeft,
   ArrowLeft,
@@ -113,6 +113,7 @@ const eventMeta = (type = "") => {
 const UserInvestmentStatement = () => {
   const { userId, investmentId } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const [user, setUser] = useState(null);
   const [investmentResponse, setInvestmentResponse] = useState(null);
   const [withdrawals, setWithdrawals] = useState([]);
@@ -122,6 +123,8 @@ const UserInvestmentStatement = () => {
   const backToUser = isSuperAdmin
     ? `/superadmin/users/${userId}`
     : `/dashboard/users/${userId}`;
+  const backTarget = location.state?.returnTo || backToUser;
+  const backLabel = location.state?.returnLabel || "Back to Investor Statement";
 
   useEffect(() => {
     let mounted = true;
@@ -370,8 +373,8 @@ const UserInvestmentStatement = () => {
   if (!user || !allocation) {
     return (
       <div className="min-h-screen bg-[#1F1F1F] p-6 text-white">
-        <button onClick={() => navigate(backToUser)} className="mb-6 inline-flex items-center gap-2 text-sm font-bold text-[#34D399]">
-          <ArrowLeft size={16} /> Back to Investor
+        <button onClick={() => navigate(backTarget)} className="mb-6 inline-flex items-center gap-2 text-sm font-bold text-[#34D399]">
+          <ArrowLeft size={16} /> {backLabel}
         </button>
         <div className="border border-slate-800 bg-[#1F2937] p-10 text-center">
           <p className="text-slate-400">This investment allocation could not be found for this investor.</p>
@@ -384,8 +387,8 @@ const UserInvestmentStatement = () => {
     <div className="investment-statement-page min-h-screen bg-[#1F1F1F] p-4 text-slate-300 sm:p-6">
       <div className="no-print mb-5 flex flex-col gap-3 border-b border-slate-800 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <Link to={backToUser} className="inline-flex items-center gap-2 text-xs font-bold text-[#34D399] hover:text-white">
-            <ArrowLeft size={15} /> Back to Investor Statement
+          <Link to={backTarget} className="inline-flex items-center gap-2 text-xs font-bold text-[#34D399] hover:text-white">
+            <ArrowLeft size={15} /> {backLabel}
           </Link>
           <div className="mt-3 flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#090A0F] text-[#34D399] font-black">

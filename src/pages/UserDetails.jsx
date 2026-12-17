@@ -16,7 +16,7 @@ import {
   Clock,
 } from "lucide-react";
 import { Tag, message, Skeleton } from "antd";
-import { fetchUserById, resetUserPassword } from "../api/userApi";
+import { chargeUserMaintenanceFee, fetchUserById, resetUserPassword } from "../api/userApi";
 import { fetchAllWithdrawalsApi, fetchApprovedWithdrawalTotalSummaryApi } from "../api/withdrawalApi";
 
 const money = (value = 0) =>
@@ -97,6 +97,8 @@ const UserDetails = () => {
   const [withdrawalsLoading, setWithdrawalsLoading] = useState(true);
   const [resetPassword, setResetPassword] = useState("");
   const [resettingPassword, setResettingPassword] = useState(false);
+  const [maintenanceFee, setMaintenanceFee] = useState({ amount: "", password: "" });
+  const [chargingMaintenanceFee, setChargingMaintenanceFee] = useState(false);
   const [collectedSummary, setCollectedSummary] = useState(null)
   const [summaryLoading, setSummaryLoading] = useState(true);
 
@@ -167,6 +169,33 @@ const UserDetails = () => {
       message.error(error?.response?.data?.message || "Failed to reset password.");
     } finally {
       setResettingPassword(false);
+    }
+  };
+
+  const handleChargeMaintenanceFee = async (event) => {
+    event.preventDefault();
+    const amount = Number(maintenanceFee.amount);
+    if (!Number.isFinite(amount) || amount <= 0 || !maintenanceFee.password) {
+      message.error("Enter a valid fee amount and your administrator password.");
+      return;
+    }
+
+    try {
+      setChargingMaintenanceFee(true);
+      const response = await chargeUserMaintenanceFee(user?._id || user?.id, {
+        amount,
+        password: maintenanceFee.password,
+      });
+      message.success(response?.message || "Maintenance fee charged successfully.");
+      setMaintenanceFee({ amount: "", password: "" });
+      const refreshed = await fetchUserById(id);
+      setUser(refreshed?.user || refreshed?.data?.user || refreshed?.data || refreshed);
+    } catch (error) {
+      message.error(
+        error?.response?.data?.message || "Unable to charge maintenance fee.",
+      );
+    } finally {
+      setChargingMaintenanceFee(false);
     }
   };
 
@@ -333,6 +362,49 @@ const UserDetails = () => {
           </div>
         </div>
       </div>
+
+      <section className="no-print border border-slate-800 bg-[#1F2937] p-4 sm:p-5">
+        <div className="mb-4">
+          <h2 className="text-sm font-bold uppercase tracking-wide text-white">Charge Maintenance Fee</h2>
+          <p className="mt-1 text-xs text-slate-400">
+            The fee is deducted from this investor’s available profit. Your administrator password is required.
+          </p>
+        </div>
+        <form onSubmit={handleChargeMaintenanceFee} className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
+          <label className="block space-y-1.5 text-xs">
+            <span className="font-bold text-slate-300">Amount (₦)</span>
+            <input
+              required
+              type="number"
+              min="0.01"
+              step="0.01"
+              value={maintenanceFee.amount}
+              onChange={(event) => setMaintenanceFee((current) => ({ ...current, amount: event.target.value }))}
+              className="w-full border border-slate-700 bg-[#090A0F] px-3 py-2.5 text-white"
+              placeholder="Enter fee amount"
+            />
+          </label>
+          <label className="block space-y-1.5 text-xs">
+            <span className="font-bold text-slate-300">Administrator password</span>
+            <input
+              required
+              type="password"
+              autoComplete="current-password"
+              value={maintenanceFee.password}
+              onChange={(event) => setMaintenanceFee((current) => ({ ...current, password: event.target.value }))}
+              className="w-full border border-slate-700 bg-[#090A0F] px-3 py-2.5 text-white"
+              placeholder="Confirm your password"
+            />
+          </label>
+          <button
+            type="submit"
+            disabled={chargingMaintenanceFee || loading}
+            className="bg-amber-400 px-4 py-2.5 text-xs font-bold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {chargingMaintenanceFee ? "Charging..." : "Charge User"}
+          </button>
+        </form>
+      </section>
 
       <div className="print-profile-card hidden print:flex">
         <div className="print-avatar">{user.name?.charAt(0)?.toUpperCase() || "U"}</div>

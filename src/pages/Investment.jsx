@@ -1,11 +1,5 @@
 import { useState, useEffect } from "react";
-import {
-  Plus,
-  Users,
-  FolderPlus,
-  UploadCloud,
-  Trash2,
-} from "lucide-react";
+import { Plus, Users, FolderPlus, UploadCloud, Trash2 } from "lucide-react";
 import { motion } from "motion/react";
 import { Input, Upload, message, Popconfirm, Popover, Skeleton } from "antd";
 import { HiOutlineArchiveBoxArrowDown } from "react-icons/hi2";
@@ -51,12 +45,10 @@ const Investment = () => {
   const [gettingArchived, setGettingArchived] = useState(false);
   const [gettingActive, setGettingActive] = useState(false);
 
-
   const [isEditMode, setIsEditMode] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [deletePassword, setDeletePassword] = useState("");
   const [deleteTargetId, setDeleteTargetId] = useState(null);
-
 
   const openEditModal = (pkg) => {
     setNewName(pkg.title);
@@ -84,8 +76,6 @@ const Investment = () => {
   };
 
   // console.log(packages, "this is the investment");
-
- 
 
   // console.log(users);
 
@@ -126,8 +116,14 @@ const Investment = () => {
   const handleSaveInvestment = async (e) => {
     e.preventDefault();
 
-    if (!newName.trim() || !Number.isFinite(Number(newAmount)) || Number(newAmount) <= 0) {
-      message.error("Enter a valid name and a target amount greater than zero.");
+    if (
+      !newName.trim() ||
+      !Number.isFinite(Number(newAmount)) ||
+      Number(newAmount) <= 0
+    ) {
+      message.error(
+        "Enter a valid name and a target amount greater than zero.",
+      );
       return;
     }
 
@@ -200,8 +196,6 @@ const Investment = () => {
     }
   };
 
-  
-
   const getArchivedInvestments = async () => {
     try {
       setGettingArchived(true);
@@ -230,245 +224,241 @@ const Investment = () => {
     }
   };
 
- 
   return (
     <div className="space-y-6 bg-[#1F1F1F] min-h-screen text-[#9CA3AF]">
       {/* CASE A: ROOT GALLERY GRID INTERFACE VIEW */}
-  
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-white">
-                Investment Tiers
-              </h1>
-              <p className="text-sm text-[#9CA3AF] mt-0.5">
-                Manage pool configurations and view co-investor distribution
-                metrics.
-              </p>
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-              <button
-                onClick={() => {
-                  setIsEditMode(false);
-                  setEditingId(null);
-                  setNewName("");
-                  setNewAmount("");
-                  setRawUploadFile(null);
-                  setPreviewImageUrl("");
-                  setIsCreateOpen(true);
-                }}
-                className="flex items-center justify-center gap-2 bg-[#34D399] hover:bg-[#06D6A0] text-[#090A0F] font-bold text-sm px-4 py-2.5 rounded-none transition-colors shrink-0 cursor-pointer"
-              >
-                <Plus size={16} />
-                Create Investment
-              </button>
-              <button
-                onClick={getActiveInvestments}
-                className="flex items-center justify-center gap-2 bg-[#34D399] hover:bg-[#06D6A0] text-[#090A0F] font-bold text-sm px-4 py-2.5 rounded-none transition-colors shrink-0 cursor-pointer"
-              >
-                {gettingActive ? "Please Wait..." : "Get Active Investment"}
-              </button>
-              <button
-                onClick={getArchivedInvestments}
-                className="flex items-center justify-center gap-2 bg-[#34D399] hover:bg-[#06D6A0] text-[#090A0F] font-bold text-sm px-4 py-2.5 rounded-none transition-colors shrink-0 cursor-pointer"
-              >
-                {gettingArchived ? "Please Wait..." : "Get Archived Investment"}
-              </button>
-            </div>
-          </div>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-white">
+            Investment Tiers
+          </h1>
+          <p className="text-sm text-[#9CA3AF] mt-0.5">
+            Manage pool configurations and view co-investor distribution
+            metrics.
+          </p>
+        </div>
 
-          {loading && packages.length === 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-              {[1, 2, 3, 4].map((n) => (
-                <div
-                  key={n}
-                  className="border border-slate-800 bg-[#1F2937] p-4 space-y-4"
-                >
-                  <Skeleton.Input
-                    active
-                    size="large"
-                    className="w-full !h-36 !bg-slate-800/40"
-                    block
-                  />
-                  <Skeleton
-                    active
-                    paragraph={{ rows: 2 }}
-                    title={true}
-                    className="custom-skeleton"
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          <button
+            onClick={() => {
+              setIsEditMode(false);
+              setEditingId(null);
+              setNewName("");
+              setNewAmount("");
+              setRawUploadFile(null);
+              setPreviewImageUrl("");
+              setIsCreateOpen(true);
+            }}
+            className="flex items-center justify-center gap-2 bg-[#34D399] hover:bg-[#06D6A0] text-[#090A0F] font-bold text-sm px-4 py-2 !rounded-none transition-colors shrink-0 cursor-pointer"
+          >
+            <Plus size={16} />
+            Create Investment
+          </button>
+          <button
+            onClick={getActiveInvestments}
+            className="flex items-center justify-center gap-2 bg-[#34D399] hover:bg-[#06D6A0] text-[#090A0F] font-bold text-sm px-4 py-2 !rounded-none transition-colors shrink-0 cursor-pointer"
+          >
+            {gettingActive ? "Please Wait..." : "Get Active Investment"}
+          </button>
+          <button
+            onClick={getArchivedInvestments}
+            className="flex items-center justify-center gap-2 bg-[#34D399] hover:bg-[#06D6A0] text-[#090A0F] font-bold text-sm px-4 py-2 !rounded-none transition-colors shrink-0 cursor-pointer"
+          >
+            {gettingArchived ? "Please Wait..." : "Get Archived Investment"}
+          </button>
+        </div>
+      </div>
+
+      {loading && packages.length === 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+          {[1, 2, 3, 4].map((n) => (
+            <div
+              key={n}
+              className="border border-slate-800 bg-[#1F2937] p-4 space-y-4"
+            >
+              <Skeleton.Input
+                active
+                size="large"
+                className="w-full !h-36 !bg-slate-800/40"
+                block
+              />
+              <Skeleton
+                active
+                paragraph={{ rows: 2 }}
+                title={true}
+                className="custom-skeleton"
+              />
+            </div>
+          ))}
+        </div>
+      ) : packages?.length === 0 ? (
+        <div className="text-center py-12 border border-dashed border-slate-800 bg-[#1F2937]/30">
+          <p className="text-sm italic text-[#9CA3AF]">
+            No archived investment packages yet.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+          {packages?.map((pkg) => (
+            <motion.div
+              key={pkg._id}
+              variants={fadeInUp}
+              initial="hidden"
+              animate="visible"
+              // onClick={() => setSelectedPackage(pkg)}
+              className="group cursor-pointer border border-slate-800 !rounded-none overflow-hidden bg-[#1F2937] hover:border-[#34D399]/60 transition-all flex flex-col justify-between relative"
+            >
+              <div>
+                <div className="h-40 w-full overflow-hidden bg-[#090A0F] relative !rounded-none">
+                  <img
+                    src={
+                      pkg.image?.url ||
+                      "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=400&auto=format&fit=crop&q=60"
+                    }
+                    alt={pkg.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 !rounded-none"
                   />
                 </div>
-              ))}
-            </div>
-          ) : packages?.length === 0 ? (
-            <div className="text-center py-12 border border-dashed border-slate-800 bg-[#1F2937]/30">
-              <p className="text-sm italic text-[#9CA3AF]">
-                No archived investment packages yet.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-              {packages?.map((pkg) => (
-                <motion.div
-                  key={pkg._id}
-                  variants={fadeInUp}
-                  initial="hidden"
-                  animate="visible"
-                  // onClick={() => setSelectedPackage(pkg)}
-                  className="group cursor-pointer border border-slate-800 rounded-none overflow-hidden bg-[#1F2937] hover:border-[#34D399]/60 transition-all flex flex-col justify-between relative"
+
+                <div className="p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-bold !text-[12px] text-white group-hover:text-[#34D399] transition-colors truncate capitalize">
+                      {pkg.title}
+                    </h3>
+                    <span
+                      className={`text-[9px] px-2 py-0.5 rounded-full uppercase font-extrabold tracking-wider border ${
+                        pkg.status === "active"
+                          ? "bg-green-950/40 text-green-400 border-green-900/60"
+                          : "bg-slate-950/40 text-slate-400 border-slate-800"
+                      }`}
+                    >
+                      {pkg.status}
+                    </span>
+                  </div>
+
+                  <div className="space-y-1.5 pt-1">
+                    <div className="flex items-center gap-2 text-[#9CA3AF] text-xs font-medium">
+                      <span className="text-[#34D399] font-bold text-sm">
+                        ₦
+                      </span>
+                      <span>
+                        Pool Active Size:{" "}
+                        <strong className="text-white">
+                          ₦{pkg.totalAllocated?.toLocaleString() || 0}
+                        </strong>
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 text-[#9CA3AF] text-xs font-medium">
+                      <span className="text-slate-400 font-bold text-xs">
+                        Target:
+                      </span>
+                      <span>
+                        Cap Threshold:{" "}
+                        <strong className="text-slate-200">
+                          ₦{pkg.targetAmount?.toLocaleString() || 0}
+                        </strong>
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 text-[#9CA3AF] text-xs font-medium">
+                      <Users size={14} className="text-[#9CA3AF]" />
+                      <span>
+                        Active Investors:{" "}
+                        <strong className="text-white">
+                          {pkg.investorCount || 0} members
+                        </strong>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="px-4 pb-3 grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  onClick={() => openEditModal(pkg)}
+                  className="inline-flex items-center justify-center gap-1.5 py-1.5 bg-blue-500/15 border border-blue-500/40 text-blue-300 hover:bg-blue-500/25 !text-[11px] font-bold uppercase"
                 >
-                  <div>
-                    <div className="h-40 w-full overflow-hidden bg-[#090A0F] relative rounded-none">
-                      <img
-                        src={
-                          pkg.image?.url ||
-                          "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=400&auto=format&fit=crop&q=60"
+                  <FaRegEdit size={14} /> Edit
+                </button>
+
+                <Popconfirm
+                  title="Archive investment?"
+                  description="The investment will move to the archive list."
+                  onConfirm={() => handleArchivePackage(pkg._id)}
+                  okText="Archive"
+                  cancelText="Cancel"
+                >
+                  <button
+                    type="button"
+                    className="inline-flex items-center justify-center gap-1.5 py-1.5 bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 !text-[11px] font-bold uppercase"
+                  >
+                    <HiOutlineArchiveBoxArrowDown size={14} /> Archive
+                  </button>
+                </Popconfirm>
+
+                <Popover
+                  trigger="click"
+                  open={deleteTargetId === pkg._id}
+                  onOpenChange={(open) => {
+                    setDeleteTargetId(open ? pkg._id : null);
+                    if (!open) setDeletePassword("");
+                  }}
+                  title="Delete investment permanently?"
+                  content={
+                    <div className="w-72 space-y-3">
+                      <p className="text-xs text-slate-600">
+                        All allocations, withdrawals, and transactions for this
+                        investment will be deleted. Enter your admin password to
+                        continue.
+                      </p>
+                      <Input.Password
+                        value={deletePassword}
+                        onChange={(event) =>
+                          setDeletePassword(event.target.value)
                         }
-                        alt={pkg.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 rounded-none"
+                        placeholder="Administrator password"
                       />
-
-                    </div>
-
-                    <div className="p-4 space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-bold text-white text-base group-hover:text-[#34D399] transition-colors truncate capitalize">
-                          {pkg.title}
-                        </h3>
-                        <span
-                          className={`text-[9px] px-2 py-0.5 rounded-full uppercase font-extrabold tracking-wider border ${
-                            pkg.status === "active"
-                              ? "bg-green-950/40 text-green-400 border-green-900/60"
-                              : "bg-slate-950/40 text-slate-400 border-slate-800"
-                          }`}
+                      <div className="flex justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setDeleteTargetId(null)}
+                          className="px-3 py-1.5 text-xs border border-slate-300"
                         >
-                          {pkg.status}
-                        </span>
-                      </div>
-
-                      <div className="space-y-1.5 pt-1">
-                        <div className="flex items-center gap-2 text-[#9CA3AF] text-xs font-medium">
-                          <span className="text-[#34D399] font-bold text-sm">
-                            ₦
-                          </span>
-                          <span>
-                            Pool Active Size:{" "}
-                            <strong className="text-white">
-                              ₦{pkg.totalAllocated?.toLocaleString() || 0}
-                            </strong>
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2 text-[#9CA3AF] text-xs font-medium">
-                          <span className="text-slate-400 font-bold text-xs">
-                            Target:
-                          </span>
-                          <span>
-                            Cap Threshold:{" "}
-                            <strong className="text-slate-200">
-                              ₦{pkg.targetAmount?.toLocaleString() || 0}
-                            </strong>
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2 text-[#9CA3AF] text-xs font-medium">
-                          <Users size={14} className="text-[#9CA3AF]" />
-                          <span>
-                            Active Investors:{" "}
-                            <strong className="text-white">
-                              {pkg.investorCount || 0} members
-                            </strong>
-                          </span>
-                        </div>
+                          Cancel
+                        </button>
+                        <button
+                          type="button"
+                          disabled={loading || !deletePassword}
+                          onClick={() => handleDeletePackage(pkg._id)}
+                          className="px-3 py-1.5 text-xs bg-rose-600 text-white disabled:opacity-50"
+                        >
+                          {loading ? "Deleting..." : "Delete"}
+                        </button>
                       </div>
                     </div>
+                  }
+                >
+                  <button
+                    type="button"
+                    className="inline-flex items-center justify-center gap-1.5 py-1.5 bg-rose-500/15 border border-rose-500/40 text-rose-300 hover:bg-rose-500/25 !text-[11px] font-bold uppercase"
+                  >
+                    <Trash2 size={14} /> Delete
+                  </button>
+                </Popover>
+              </div>
+
+              <div className="px-4 pb-4">
+                <Link to={`/dashboard/investment/${pkg?._id}`}>
+                  <div className="w-full text-center py-2 text-xs font-bold text-[#9CA3AF] group-hover:bg-[#34D399] group-hover:text-[#000000] transition-colors">
+                    View Roster & Audit
                   </div>
-
-                  <div className="px-4 pb-3 grid grid-cols-3 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => openEditModal(pkg)}
-                      className="inline-flex items-center justify-center gap-1.5 py-2 bg-blue-500/15 border border-blue-500/40 text-blue-300 hover:bg-blue-500/25 text-[10px] font-bold uppercase"
-                    >
-                      <FaRegEdit size={14} /> Edit
-                    </button>
-
-                    <Popconfirm
-                      title="Archive investment?"
-                      description="The investment will move to the archive list."
-                      onConfirm={() => handleArchivePackage(pkg._id)}
-                      okText="Archive"
-                      cancelText="Cancel"
-                    >
-                      <button
-                        type="button"
-                        className="inline-flex items-center justify-center gap-1.5 py-2 bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 text-[10px] font-bold uppercase"
-                      >
-                        <HiOutlineArchiveBoxArrowDown size={14} /> Archive
-                      </button>
-                    </Popconfirm>
-
-                    <Popover
-                      trigger="click"
-                      open={deleteTargetId === pkg._id}
-                      onOpenChange={(open) => {
-                        setDeleteTargetId(open ? pkg._id : null);
-                        if (!open) setDeletePassword("");
-                      }}
-                      title="Delete investment permanently?"
-                      content={
-                        <div className="w-72 space-y-3">
-                          <p className="text-xs text-slate-600">
-                            All allocations, withdrawals, and transactions for
-                            this investment will be deleted. Enter your admin
-                            password to continue.
-                          </p>
-                          <Input.Password
-                            value={deletePassword}
-                            onChange={(event) =>
-                              setDeletePassword(event.target.value)
-                            }
-                            placeholder="Administrator password"
-                          />
-                          <div className="flex justify-end gap-2">
-                            <button
-                              type="button"
-                              onClick={() => setDeleteTargetId(null)}
-                              className="px-3 py-1.5 text-xs border border-slate-300"
-                            >
-                              Cancel
-                            </button>
-                            <button
-                              type="button"
-                              disabled={loading || !deletePassword}
-                              onClick={() => handleDeletePackage(pkg._id)}
-                              className="px-3 py-1.5 text-xs bg-rose-600 text-white disabled:opacity-50"
-                            >
-                              {loading ? "Deleting..." : "Delete"}
-                            </button>
-                          </div>
-                        </div>
-                      }
-                    >
-                      <button
-                        type="button"
-                        className="inline-flex items-center justify-center gap-1.5 py-2 bg-rose-500/15 border border-rose-500/40 text-rose-300 hover:bg-rose-500/25 text-[10px] font-bold uppercase"
-                      >
-                        <Trash2 size={14} /> Delete
-                      </button>
-                    </Popover>
-                  </div>
-
-                  <div className="px-4 pb-4">
-                    <Link to={`/dashboard/investment/${pkg?._id}`}>
-                      <div className="w-full text-center py-2 bg-[#090A0F] rounded-none text-xs font-bold text-[#9CA3AF] group-hover:bg-[#34D399] group-hover:text-[#090A0F] transition-colors">
-                        View Roster & Audit
-                      </div>
-                    </Link>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          )}
-    
-  
+                </Link>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      )}
 
       {/* CREATE/EDIT PACKAGE MODAL OVERLAY */}
       {isCreateOpen && (

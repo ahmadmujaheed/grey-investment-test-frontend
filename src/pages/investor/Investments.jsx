@@ -85,7 +85,7 @@ const Investments = () => {
   return (
     <div className="space-y-8 sm:px-6 py-4">
       {/* Metrics Section */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      {/* <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <StatCard
           title="Total Money Invested"
           value={`₦${investmentsummary.totalPrincipal.toLocaleString()}`}
@@ -105,7 +105,7 @@ const Investments = () => {
           icon={<ShieldCheck className="w-5 h-5 text-emerald-400" />}
           gradient="from-emerald-500/10 to-transparent"
         />
-      </div>
+      </div> */}
 
       {/* Investments Section */}
       {loading ? (
@@ -200,22 +200,25 @@ const Investments = () => {
 
                                 <div className="mt-3 rounded-md bg-[#0a0c14] border border-slate-900 p-2.5">
                                   <p className="text-[9px] text-emerald-500/80 uppercase tracking-wider font-semibold">
-                                    Withdrawable Limit
+                                    Available
                                   </p>
                                   <p className="text-lg font-black text-emerald-400 mt-0.5 leading-tight">
-                                    ₦{Number(inv.withdrawableLimit || 0).toLocaleString()}
+                                    ₦{Number(inv.availableToWithdraw || 0).toLocaleString()}
                                   </p>
                                 </div>
+                                
 
                                 <div className="grid grid-cols-2 gap-2 mt-2.5">
-                                  <div>
+                                  
+                                  <div className="">
                                     <p className="text-[8px] text-slate-500 uppercase tracking-wider font-semibold">
-                                      Available
+                                      Total Admin Allocation
                                     </p>
                                     <p className="text-xs font-bold text-slate-100 mt-0.5">
-                                      ₦{Number(inv.availableToWithdraw || 0).toLocaleString()}
+                                      ₦{Number(inv.withdrawableLimit || 0).toLocaleString()}
                                     </p>
                                   </div>
+
                                   <div className="text-right">
                                     <p className="text-[8px] text-slate-500 uppercase tracking-wider font-semibold">
                                       Profit

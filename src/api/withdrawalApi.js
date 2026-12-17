@@ -63,4 +63,3 @@ export const fetchApprovedWithdrawalTotalSummaryApi = async (userId = null, para
   const response = await apiClient.get(url, {params});
   return response.data;
 };
-

@@ -1,10 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>try { const saved = localStorage.getItem("grey-investment-theme"); document.documentElement.dataset.theme = saved === "light" ? "light" : "dark"; document.documentElement.style.colorScheme = document.documentElement.dataset.theme; } catch {} </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#10191b" />
+    <meta name="description" content="Manage investments, monitor portfolio activity, and stay up to date with Grey Investment." />
+    <link rel="apple-touch-icon" href="/icons/gray .png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>grey-investment</title>
+    <title>Grey Investment</title>
   </head>
   <body>
     <div id="root"></div>

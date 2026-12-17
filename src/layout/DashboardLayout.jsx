@@ -7,8 +7,8 @@ import {
   History,
   Menu,
   X,
-  LogOut,
   Bell,
+  LogOut,
 } from "lucide-react";
 import { Badge } from "antd";
 import { motion, AnimatePresence } from "motion/react";
@@ -16,6 +16,7 @@ import { Link, useLocation, Outlet, useNavigate } from "react-router-dom";
 import { fetchAllWithdrawalsApi } from "../api/withdrawalApi"
 // 🔌 Hook into your Zustand Auth Store
 import { useAuthStore } from "../store/useAuthStore";
+import AppPreferences from "../components/AppPreferences";
 import { useRequestStore } from "../store/useRequestStore";
 
 const DashboardLayout = () => {
@@ -102,13 +103,14 @@ const DashboardLayout = () => {
     },
     { id: "users", label: "Users", icon: User, path: "/dashboard/users" },
     { id: "profile", label: "Profile", icon: User, path: "/dashboard/profile" },
-    {
+       {
       id: "requests",
       label: "Requests",
       icon: Bell, 
       path: "/dashboard/requests",
       count: pendingData?.length, 
     },
+   
     {
       id: "settings",
       label: "Settings",
@@ -157,10 +159,8 @@ const DashboardLayout = () => {
 
         {/* Right Header Controls */}
         <div className="flex items-center gap-4">
-          <button className="p-2 text-[#9CA3AF] hover:bg-[#090A0F] rounded-xl relative transition-colors">
-            <Bell size={20} />
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#3B82F6] rounded-full" />
-          </button>
+          <AppPreferences />
+       
 
           <div className="h-8 w-px bg-slate-800" />
 

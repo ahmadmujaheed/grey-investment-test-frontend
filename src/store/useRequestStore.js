@@ -14,8 +14,8 @@ export const useRequestStore = create((set) => ({
     }
   },
   // Remove a request locally after approval/rejection
-  removeRequest: (id) => set((state) => ({ 
-    requests: state.requests.filter((r) => r._id !== id) 
+  removeRequest: (id) => set((state) => ({
+    requests: state.requests.filter((r) => r._id !== id)
   })),
 
 
@@ -34,5 +34,5 @@ export const useRequestStore = create((set) => ({
     }
   }
 
-  
+
 }));

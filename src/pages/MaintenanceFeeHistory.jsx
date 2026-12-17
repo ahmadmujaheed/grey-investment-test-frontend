@@ -53,7 +53,10 @@ const MaintenanceFeeHistory = () => {
   useEffect(() => {
     loadReport()
       .catch((error) => {
-        message.error(error?.response?.data?.message || "Unable to load maintenance fee history.");
+        message.error(
+          error?.response?.data?.message ||
+            "Unable to load maintenance fee history.",
+        );
       })
       .finally(() => setLoading(false));
   }, []);
@@ -73,27 +76,43 @@ const MaintenanceFeeHistory = () => {
       investmentId,
       amount: Number(amount),
     }));
-    if (allocations.some((item) => !item.investmentId || !Number.isFinite(item.amount) || item.amount < 0.01)) {
-      message.error("Select an investment and enter a valid amount on every row.");
+    if (
+      allocations.some(
+        (item) =>
+          !item.investmentId ||
+          !Number.isFinite(item.amount) ||
+          item.amount < 0.01,
+      )
+    ) {
+      message.error(
+        "Select an investment and enter a valid amount on every row.",
+      );
       return;
     }
 
     try {
       setSaving(true);
-      await recordMaintenanceFeePayout({ allocations, description: payout.description });
+      await recordMaintenanceFeePayout({
+        allocations,
+        description: payout.description,
+      });
       message.success("Maintenance fund payment recorded.");
       setPayout({ allocations: [createPayoutRow()], description: "" });
       setIsPayoutOpen(false);
       await loadReport();
     } catch (error) {
-      message.error(error?.response?.data?.message || "Unable to record maintenance fund payment.");
+      message.error(
+        error?.response?.data?.message ||
+          "Unable to record maintenance fund payment.",
+      );
     } finally {
       setSaving(false);
     }
   };
 
   const hasUnselectedFund = report.investments.some(
-    (investment) => investment.remaining > 0 &&
+    (investment) =>
+      investment.remaining > 0 &&
       !payout.allocations.some((row) => row.investmentId === investment._id),
   );
   const payoutTotal = payout.allocations.reduce(
@@ -110,16 +129,21 @@ const MaintenanceFeeHistory = () => {
         <div>
           <div className="flex items-center gap-2 text-white">
             <History size={21} className="text-amber-400" />
-            <h1 className="text-2xl font-bold tracking-tight">Maintenance Fee</h1>
+            <h1 className="text-2xl font-bold tracking-tight">
+              Maintenance Fee
+            </h1>
           </div>
           <p className="mt-1 text-sm text-[#9CA3AF]">
-            System maintenance shares by investment, including payments and remaining balances.
+            System maintenance shares by investment, including payments and
+            remaining balances.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setIsPayoutOpen(true)}
-          disabled={loading || !report.investments.some((item) => item.remaining > 0)}
+          disabled={
+            loading || !report.investments.some((item) => item.remaining > 0)
+          }
           className="inline-flex items-center gap-2 bg-amber-400 px-4 py-2.5 text-xs font-bold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Record Payment
@@ -140,9 +164,20 @@ const MaintenanceFeeHistory = () => {
           </thead>
           <tbody className="divide-y divide-slate-800">
             {loading ? (
-              <tr><td colSpan={6} className="px-4 py-8"><Skeleton active paragraph={{ rows: 2 }} /></td></tr>
+              <tr>
+                <td colSpan={6} className="px-4 py-8">
+                  <Skeleton active paragraph={{ rows: 2 }} />
+                </td>
+              </tr>
             ) : fundedInvestments.length === 0 ? (
-              <tr><td colSpan={6} className="px-4 py-10 text-center text-slate-500">No investments have accumulated a system maintenance share.</td></tr>
+              <tr>
+                <td
+                  colSpan={6}
+                  className="px-4 py-10 text-center text-slate-500"
+                >
+                  No investments have accumulated a system maintenance share.
+                </td>
+              </tr>
             ) : (
               <>
                 {fundedInvestments.map((investment, index) => (
@@ -151,7 +186,9 @@ const MaintenanceFeeHistory = () => {
                     role="link"
                     tabIndex={0}
                     aria-label={`Open ${investment.title} investment details`}
-                    onClick={() => navigate(`/dashboard/investment/${investment._id}`)}
+                    onClick={() =>
+                      navigate(`/dashboard/investment/${investment._id}`)
+                    }
                     onKeyDown={(event) => {
                       if (event.key === "Enter" || event.key === " ") {
                         event.preventDefault();
@@ -163,19 +200,37 @@ const MaintenanceFeeHistory = () => {
                     <td className="px-4 py-3 text-slate-500">{index + 1}</td>
                     <td className="px-4 py-3">
                       <p className="font-bold text-white">{investment.title}</p>
-                      <p className="mt-0.5 text-[10px] text-slate-500">{investment.reference || "—"}</p>
+                      <p className="mt-0.5 text-[10px] text-slate-500">
+                        {investment.reference || "—"}
+                      </p>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-slate-400">{Number(investment.systemMaintenancePercentage || 0)}%</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-emerald-300">{formatCurrency(investment.accumulated)}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-amber-300">{formatCurrency(investment.paid)}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right font-mono font-bold text-white">{formatCurrency(investment.remaining)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-slate-400">
+                      {Number(investment.systemMaintenancePercentage || 0)}%
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-emerald-300">
+                      {formatCurrency(investment.accumulated)}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-amber-300">
+                      {formatCurrency(investment.paid)}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right font-mono font-bold text-white">
+                      {formatCurrency(investment.remaining)}
+                    </td>
                   </tr>
                 ))}
                 <tr className="bg-[#090A0F]/60 font-bold text-white">
-                  <td colSpan={3} className="px-4 py-3">Total</td>
-                  <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-emerald-300">{formatCurrency(report.summary.accumulated)}</td>
-                  <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-amber-300">{formatCurrency(report.summary.paid)}</td>
-                  <td className="whitespace-nowrap px-4 py-3 text-right font-mono">{formatCurrency(report.summary.remaining)}</td>
+                  <td colSpan={3} className="px-4 py-3">
+                    Total
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-emerald-300">
+                    {formatCurrency(report.summary.accumulated)}
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-amber-300">
+                    {formatCurrency(report.summary.paid)}
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-3 text-right font-mono">
+                    {formatCurrency(report.summary.remaining)}
+                  </td>
                 </tr>
               </>
             )}
@@ -194,8 +249,14 @@ const MaintenanceFeeHistory = () => {
           <div className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-slate-700 bg-[#1F2937] p-5 shadow-2xl">
             <div className="mb-4 flex items-start justify-between gap-4 border-b border-slate-800 pb-3">
               <div>
-                <h2 className="text-sm font-bold uppercase tracking-wider text-white">Record a payment</h2>
-                <p className="mt-1 text-[11px] text-slate-400">Allocate the payment across one or more investments. Each amount is checked against that investment's available maintenance balance.</p>
+                <h2 className="text-sm font-bold uppercase tracking-wider text-white">
+                  Record a payment
+                </h2>
+                <p className="mt-1 text-[11px] text-slate-400">
+                  Allocate the payment across one or more investments. Each
+                  amount is checked against that investment's available
+                  maintenance balance.
+                </p>
               </div>
               <button
                 type="button"
@@ -215,34 +276,50 @@ const MaintenanceFeeHistory = () => {
                     (investment) => investment._id === row.investmentId,
                   );
                   const selectableInvestments = report.investments.filter(
-                    (investment) => investment.remaining > 0 && (
-                      investment._id === row.investmentId ||
-                      !payout.allocations.some((other) =>
-                        other.id !== row.id && other.investmentId === investment._id,
-                      )
-                    ),
+                    (investment) =>
+                      investment.remaining > 0 &&
+                      (investment._id === row.investmentId ||
+                        !payout.allocations.some(
+                          (other) =>
+                            other.id !== row.id &&
+                            other.investmentId === investment._id,
+                        )),
                   );
 
                   return (
-                    <div key={row.id} className="grid grid-cols-1 gap-2 border border-slate-800 bg-[#111827] p-3 sm:grid-cols-[minmax(0,1fr)_150px_auto] sm:items-end">
+                    <div
+                      key={row.id}
+                      className="grid grid-cols-1 gap-2 border border-slate-800 bg-[#111827] p-3 sm:grid-cols-[minmax(0,1fr)_150px_auto] sm:items-end"
+                    >
                       <label className="block space-y-1.5 text-xs">
-                        <span className="font-bold text-slate-300">Investment {index + 1}</span>
+                        <span className="font-bold text-slate-300">
+                          Investment {index + 1}
+                        </span>
                         <select
                           required
                           value={row.investmentId}
-                          onChange={(event) => updatePayoutAllocation(row.id, "investmentId", event.target.value)}
+                          onChange={(event) =>
+                            updatePayoutAllocation(
+                              row.id,
+                              "investmentId",
+                              event.target.value,
+                            )
+                          }
                           className="w-full border border-slate-800 bg-[#090A0F] px-3 py-2.5 text-white"
                         >
                           <option value="">Select investment</option>
                           {selectableInvestments.map((investment) => (
                             <option key={investment._id} value={investment._id}>
-                              {investment.title} — {formatCurrency(investment.remaining)} available
+                              {investment.title} —{" "}
+                              {formatCurrency(investment.remaining)} available
                             </option>
                           ))}
                         </select>
                       </label>
                       <label className="block space-y-1.5 text-xs">
-                        <span className="font-bold text-slate-300">Amount (₦)</span>
+                        <span className="font-bold text-slate-300">
+                          Amount (₦)
+                        </span>
                         <input
                           required
                           type="number"
@@ -250,17 +327,27 @@ const MaintenanceFeeHistory = () => {
                           step="0.01"
                           max={selectedInvestment?.remaining || undefined}
                           value={row.amount}
-                          onChange={(event) => updatePayoutAllocation(row.id, "amount", event.target.value)}
+                          onChange={(event) =>
+                            updatePayoutAllocation(
+                              row.id,
+                              "amount",
+                              event.target.value,
+                            )
+                          }
                           className="w-full border border-slate-800 bg-[#090A0F] px-3 py-2.5 text-white"
                         />
                       </label>
                       <button
                         type="button"
                         disabled={payout.allocations.length === 1 || saving}
-                        onClick={() => setPayout((current) => ({
-                          ...current,
-                          allocations: current.allocations.filter((item) => item.id !== row.id),
-                        }))}
+                        onClick={() =>
+                          setPayout((current) => ({
+                            ...current,
+                            allocations: current.allocations.filter(
+                              (item) => item.id !== row.id,
+                            ),
+                          }))
+                        }
                         aria-label={`Remove investment ${index + 1}`}
                         className="flex h-10 items-center justify-center border border-slate-700 px-3 text-slate-400 hover:text-rose-300 disabled:opacity-30"
                       >
@@ -274,26 +361,37 @@ const MaintenanceFeeHistory = () => {
               <button
                 type="button"
                 disabled={!hasUnselectedFund || saving}
-                onClick={() => setPayout((current) => ({
-                  ...current,
-                  allocations: [...current.allocations, createPayoutRow()],
-                }))}
+                onClick={() =>
+                  setPayout((current) => ({
+                    ...current,
+                    allocations: [...current.allocations, createPayoutRow()],
+                  }))
+                }
                 className="inline-flex items-center gap-2 text-xs font-bold text-emerald-300 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Plus size={15} /> Add another investment
               </button>
 
               <label className="block space-y-1.5 text-xs">
-                <span className="font-bold text-slate-300">Recipient or payment details</span>
+                <span className="font-bold text-slate-300">
+                  Recipient or payment details
+                </span>
                 <input
                   required
                   value={payout.description}
-                  onChange={(event) => setPayout({ ...payout, description: event.target.value })}
+                  onChange={(event) =>
+                    setPayout({ ...payout, description: event.target.value })
+                  }
                   className="w-full border border-slate-800 bg-[#090A0F] px-3 py-2.5 text-white"
                   placeholder="Describe who or what was paid"
                 />
               </label>
-              <p className="text-right text-xs font-mono text-slate-400">Total payment: <span className="font-bold text-white">{formatCurrency(payoutTotal)}</span></p>
+              <p className="text-right text-xs font-mono text-slate-400">
+                Total payment:{" "}
+                <span className="font-bold text-white">
+                  {formatCurrency(payoutTotal)}
+                </span>
+              </p>
               <div className="flex justify-end gap-2 border-t border-slate-800 pt-3">
                 <button
                   type="button"
@@ -305,7 +403,10 @@ const MaintenanceFeeHistory = () => {
                 </button>
                 <button
                   type="submit"
-                  disabled={saving || !report.investments.some((item) => item.remaining > 0)}
+                  disabled={
+                    saving ||
+                    !report.investments.some((item) => item.remaining > 0)
+                  }
                   className="bg-amber-400 px-4 py-2 text-xs font-bold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {saving ? "Recording payment..." : "Record Payment"}
